@@ -8,14 +8,29 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var selectedTab: Int = 0
+    @StateObject private var repoListViewController = RepoListViewController()
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView(selection: $selectedTab) {
+            RepoList(viewController: repoListViewController)
+                .tabItem {
+                    Label("Repositorios", systemImage: "arrow.triangle.branch")
+                }
+                .tag(0)
+
+            RepoForm(selectTab: $selectedTab, repoListViewController: repoListViewController)
+                .tabItem {
+                    Label("Crear", systemImage: "plus.circle.fill")
+                }
+                .tag(1)
+
+            Profile()
+                .tabItem {
+                    Label("Perfil", systemImage: "person.crop.circle")
+                }
+                .tag(2)
         }
-        .padding()
     }
 }
 
